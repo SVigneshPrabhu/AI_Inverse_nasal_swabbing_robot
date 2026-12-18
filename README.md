@@ -93,7 +93,7 @@ Missing information always leads to a hold or an error state, never to continuat
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-python -m pip install ultralytics opencv-python pyserial
+python -m pip install ultralytics opencv-python pyserial pytest
 ```
 
 On the development machine, the default pip installation of PyTorch was a CPU-only build, which would have made training run on the CPU without warning. It was replaced with the CUDA build:
@@ -219,7 +219,7 @@ The arm's positioning accuracy is approximately 1 to 2 cm, which is insufficient
 - **Frame rate.** With both cameras open, loop rates of 5 to 8 fps were measured and the cause was not determined (shared USB bandwidth and low light are plausible). End-to-end detection speed has not been measured. At this rate, 10 stable frames take roughly 1.5 to 2 seconds.
 - **Blocking moves.** While the arm moves, the window does not update and keypresses are ignored.
 - **Tool return.** The arm does not return the tool. After `home` the gripper still holds it, so it must be returned manually before the next cycle.
-- **Testing.** There is no automated test suite in this repository. Components were verified by manual runs and the dry run.
+- **Testing.** Hardware-free pytest tests cover the perception-gate logic in `main_control.py` (confidence threshold, reference-position tolerance, ten consecutive frames, gap band, missing-detection hold and gate timeout). Run them with `python -m pytest -q`; no camera, arm or model weights are needed. Hardware components were verified by manual runs and the dry run.
 - **Licence of the detector.** Ultralytics YOLO is licensed under AGPL-3.0. Commercial use would require an enterprise licence or a different detector.
 
 ## 13. Future Work
