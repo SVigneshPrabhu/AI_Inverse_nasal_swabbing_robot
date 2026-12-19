@@ -2,6 +2,10 @@
 
 > **Scope.** Hackathon prototype and proof of concept. All work was carried out on a 3D-printed dummy head. The system is not a medical device and has not been tested on a person.
 
+![Vignesh working with the NormaCore ElRobot arm during the hackathon](docs/hackathon-arm.svg)
+
+![ElRobot arm, cameras and 3D-printed dummy head used for the swab-approach prototype](docs/dummy-head-setup.svg)
+
 ## 1. Overview
 
 A recorded pose replay is open-loop: the arm repeats the same joint targets regardless of whether the tool is present or the target has moved. This project investigates a closed-loop alternative for a swab-approach task. A camera-based detector decides whether the arm may proceed, and the arm holds when the required information is missing or out of tolerance.
